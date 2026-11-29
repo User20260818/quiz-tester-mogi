@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>quiz-tester</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --primary-hover: #2980b9;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
+            --dark-color: #2c3e50;
+            --light-bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-color: #2d3748;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: #f0f2f5;
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .header-bottom {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .score-board {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .user-badge {
+            font-size: 0.85rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 15px;
+        }
+
+        .btn-logout {
+            padding: 4px 12px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-logout:hover {
+            background-color: #c0392b;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 25px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        /* 🔒 ログイン画面スタイル */
+        .login-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 35px 30px;
+            max-width: 420px;
+            margin: 60px auto;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .login-card h2 {
+            margin-top: 0;
+            color: var(--dark-color);
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #4a5568;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .login-error {
+            display: none;
+            background-color: #fff5f5;
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* スタート設定画面 */
+        .start-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .start-card h2 {
+            margin-top: 0;
+            color: var(--dark-color);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .config-section {
+            text-align: left;
+            max-width: 500px;
+            margin: 0 auto 30px auto;
+            background-color: var(--light-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .config-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .config-group {
+            margin-bottom: 20px;
+        }
+
+        .config-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #4a5568;
+        }
+
+        .radio-options {
+            display: flex;
+            gap: 20px;
+        }
+
+        .radio-options label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .radio-options input {
+            margin-right: 8px;
+            transform: scale(1.1);
+        }
+
+        .btn-start {
+            padding: 14px 40px;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 6px rgba(46, 204, 113, 0.2);
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .btn-start:hover {
+            background-color: #27ae60;
+            transform: translateY(-1px);
+        }
+
+        .btn-reset {
+            display: inline-block;
+            padding: 5px 12px;
+            background-color: #e2e8f0;
+            color: #4a5568;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-reset:hover {
+            background-color: #cbd5e0;
+        }
+
+        /* クイズ画面 */
+        .intro-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .intro-card h3 {
+            margin-top: 0;
+            color: var(--dark-color);
+            font-size: 1.1rem;
+        }
+
+        .intro-card p {
+            margin: 6px 0;
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+
+        .question-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            box-sizing: border-box;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 10px;
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        .badge-single {
+            background-color: #ebf8ff;
+            color: #2b6cb0;
+            border: 1px solid #bee3f8;
+        }
+
+        .badge-multiple {
+            background-color: #faf5ff;
+            color: #6b46c1;
+            border: 1px solid #e9d8fd;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .choices-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+
+        .choice-item {
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--light-bg);
+            transition: all 0.2s ease;
+        }
+
+        .choice-item:hover:not(.disabled) {
+            background-color: #edf2f7;
+            border-color: #cbd5e0;
+        }
+
+        .choice-label {
+            display: flex;
+            align-items: flex-start;
+            padding: 14px;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .choice-input {
+            margin-right: 12px;
+            margin-top: 4px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        .choice-text {
+            font-size: 0.95rem;
+            color: #2d3748;
+        }
+
+        .correct-answer-text {
+            color: var(--error-color) !important;
+            font-weight: bold !important;
+        }
+
+        .choice-item.correct-choice {
+            background-color: #f0fff4;
+            border-color: var(--success-color);
+        }
+
+        .choice-item.incorrect-choice {
+            background-color: #fff5f5;
+            border-color: var(--error-color);
+        }
+
+        .result-box {
+            display: none;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .result-box.correct {
+            display: block;
+            background-color: #c6f6d5;
+            color: #22543d;
+            border: 1px solid var(--success-color);
+        }
+
+        .result-box.incorrect {
+            display: block;
+            background-color: #fed7d7;
+            color: #742a2a;
+            border: 1px solid var(--error-color);
+        }
+
+        /* 💡 解説ボックススタイル */
+        .explanation-box {
+            display: none;
+            margin-top: 14px;
+            padding: 16px 18px;
+            border-radius: 8px;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e0;
+            border-left: 4px solid var(--primary-color);
+            color: #2d3748;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .explanation-box.visible {
+            display: block;
+        }
+
+        .explanation-title {
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 8px;
+            font-size: 0.98rem;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-submit:disabled {
+            background-color: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        .disabled {
+            cursor: not-allowed;
+            opacity: 0.85;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0 50px 0;
+            background-color: var(--card-bg);
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-nav {
+            padding: 10px 24px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-nav:disabled {
+            background-color: #e2e8f0;
+            color: #a0aec0;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .page-info {
+            font-weight: bold;
+            font-size: 1rem;
+            color: var(--dark-color);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 15px auto;
+                padding: 0 10px;
+            }
+            .question-card {
+                padding: 15px;
+            }
+            .pagination {
+                padding: 10px 15px;
+            }
+            .btn-nav {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+            .radio-options {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>quiz-tester2</h1>
+    <div class="header-bottom" id="header-widgets" style="display: none;">
+        <span class="user-badge" id="user-display">👤 user20260910</span>
+        <div class="score-board" id="score-board">スコア: 正解 0 / 解答済み 0 (全 0問) | 正解率: 0%</div>
+        <button class="btn-reset" id="back-to-config-btn" style="display: none;" onclick="resetToConfig()">⚙️ 設定に戻る</button>
+        <button class="btn-logout" onclick="logout()">ログアウト</button>
+    </div>
+</header>
+
+<div class="container">
+    <!-- 🔒 1. ログイン認証画面 -->
+    <div id="login-screen" class="login-card">
+        <h2>🔒 ログイン認証</h2>
+        <div class="login-subtitle">この問題集を閲覧するにはログインが必要です。</div>
+        
+        <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="username">ユーザー名</label>
+                <input type="text" id="username" class="form-control" placeholder="ユーザー名を入力" required autocomplete="username">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">パスワード</label>
+                <input type="password" id="password" class="form-control" placeholder="パスワードを入力" required autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="btn-login">ログイン</button>
+            <div id="login-error" class="login-error">ユーザー名またはパスワードが正しくありません。</div>
+        </form>
+    </div>
+
+    <!-- 🛠️ 2. 出題設定画面（ログイン後に表示） -->
+    <div id="start-screen" class="start-card" style="display: none;">
+        <h2>🚀 quiz-tester2</h2>
+        <p id="total-questions-desc" style="color: #718096; margin-bottom: 25px;">問題を読み込んでいます...</p>
+        
+        <div class="config-section">
+            <div class="config-title">🛠️ 出題モード設定</div>
+            
+            <div class="config-group">
+                <label>1. 問題の出題順</label>
+                <div class="radio-options">
+                    <label>
+                        <input type="radio" name="question-order" value="normal" checked>
+                        ID順（問1から順番に表示）
+                    </label>
+                    <label>
+                        <input type="radio" name="question-order" value="random">
+                        ランダム（出題順をシャッフル）
+                    </label>
+                </div>
+            </div>
+
+            <div class="config-group" style="margin-bottom: 5px;">
+                <label>2. 選択肢の並び順</label>
+                <div class="radio-options">
+                    <label>
+                        <input type="radio" name="choice-order" value="normal" checked>
+                        元の順序 (A, B, C...)
+                    </label>
+                    <label>
+                        <input type="radio" name="choice-order" value="random">
+                        ランダム（選択肢をシャッフル）
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-start" onclick="startQuiz()">学習を開始する ➔</button>
+    </div>
+
+    <!-- 📝 3. クイズ学習画面 -->
+    <div id="quiz-screen" style="display: none;">
+        <div class="intro-card">
+            <h3>💡 この問題集の使い方（5問ずつ表示）</h3>
+            <p>• <b>単一選択問題：</b> 選択肢を選んだ瞬間に自動で正誤が判定されます。</p>
+            <p>• <b>複数選択問題：</b> 該当するすべての選択肢にチェックを入れ、<b>「解答する」</b>ボタンを押してください。</p>
+            <p>• <b>判定・解説表示：</b> 解答すると「正解！」または「残念...」と表示され、<b>正しい選択肢が赤色の太字</b>になり、<b>解説</b>が表示されます。</p>
+            <p>• <b>ページめくり：</b> ページを移動しても、それまでに解いた履歴（回答状況、正誤、選択した値）は完全に保持されます。</p>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="pagination">
+            <button class="btn-nav" id="prev-btn" onclick="changePage(-1)">前の問題へ</button>
+            <span class="page-info" id="page-info">ページ 1 / --</span>
+            <button class="btn-nav" id="next-btn" onclick="changePage(1)">次の問題へ</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const AUTH_CONFIG = {
+        username: "user20260910",
+        passwordHash: "2ead2be9c70cc91d3ac32fffd367c2d0f04a78580c61fabacd5ca41e87429204"
+    };
+
+    let rawQuestions = [];      
+    let questionsData = [];     
+    let currentPage = 0;
+    const pageSize = 5;
+
+    async function hashPassword(str) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(str);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        if (sessionStorage.getItem('isLoggedIn') === 'true') {
+            showStartScreen();
+        } else {
+            showLoginScreen();
+        }
+    });
+
+    async function handleLogin(e) {
+        e.preventDefault();
+        const userVal = document.getElementById('username').value.trim();
+        const passVal = document.getElementById('password').value;
+        const errorDiv = document.getElementById('login-error');
+
+        errorDiv.style.display = 'none';
+
+        if (userVal !== AUTH_CONFIG.username) {
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        const inputHash = await hashPassword(passVal);
+        if (inputHash === AUTH_CONFIG.passwordHash) {
+            sessionStorage.setItem('isLoggedIn', 'true');
+            sessionStorage.setItem('username', userVal);
+            showStartScreen();
+        } else {
+            errorDiv.style.display = 'block';
+        }
+    }
+
+    function logout() {
+        if (confirm('ログアウトしますか？')) {
+            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('username');
+            location.reload();
+        }
+    }
+
+    function showLoginScreen() {
+        document.getElementById('login-screen').style.display = 'block';
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('header-widgets').style.display = 'none';
+    }
+
+    function showStartScreen() {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('start-screen').style.display = 'block';
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('header-widgets').style.display = 'flex';
+        document.getElementById('user-display').innerText = `👤 ${sessionStorage.getItem('username') || AUTH_CONFIG.username}`;
+
+        if (rawQuestions.length === 0) {
+            loadQuestions();
+        }
+    }
+
+    function loadQuestions() {
+        fetch('questions.json')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('questions.json の読み込みに失敗しました。');
+                }
+                return response.json();
+            })
+            .then(data => {
+                rawQuestions = data;
+                document.getElementById('score-board').innerText = `全 ${rawQuestions.length}問 読込完了`;
+                document.getElementById('total-questions-desc').innerText = `全${rawQuestions.length}問を収録。お好みのモードを選択して学習を開始してください。`;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('total-questions-desc').innerText = `⚠️ questions.json の読み込みに失敗しました。`;
+                document.getElementById('quiz-container').innerHTML = `
+                    <div class="question-card" style="text-align: center; color: var(--error-color);">
+                        <h3>⚠️ データベースの読み込みエラー</h3>
+                        <p>questions.json ファイルが index.html と同じフォルダに存在するか確認してください。</p>
+                    </div>
+                `;
+            });
+    }
+
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function startQuiz() {
+        if (rawQuestions.length === 0) {
+            alert('問題データがまだ読み込まれていません。');
+            return;
+        }
+
+        const questionOrderOpt = document.querySelector('input[name="question-order"]:checked').value;
+        const choiceOrderOpt = document.querySelector('input[name="choice-order"]:checked').value;
+
+        let prepared = rawQuestions.map(q => {
+            let choicesObj = q.choices.map((text, index) => ({
+                text: text,
+                originalIndex: index 
+            }));
+
+            if (choiceOrderOpt === 'random') {
+                choicesObj = shuffleArray(choicesObj);
+            }
+
+            return {
+                id: q.id,
+                type: q.type,
+                question: q.question,
+                choices: choicesObj,  
+                answer: q.answer,
+                explanation: q.explanation || '',
+                isAnswered: false,
+                userSelected: [],     
+                isCorrect: null
+            };
+        });
+
+        if (questionOrderOpt === 'random') {
+            prepared = shuffleArray(prepared);
+        }
+
+        questionsData = prepared;
+        currentPage = 0;
+
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('quiz-screen').style.display = 'block';
+        document.getElementById('back-to-config-btn').style.display = 'inline-block';
+
+        updateScoreBoard();
+        renderPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetToConfig() {
+        if (confirm('学習を中断し、設定画面に戻りますか？（回答状況はリセットされます）')) {
+            document.getElementById('start-screen').style.display = 'block';
+            document.getElementById('quiz-screen').style.display = 'none';
+            document.getElementById('back-to-config-btn').style.display = 'none';
+            document.getElementById('score-board').innerText = `全 ${rawQuestions.length}問 読込完了`;
+        }
+    }
+
+    function updateScoreBoard() {
+        const answeredCount = questionsData.filter(q => q.isAnswered).length;
+        const correctCount = questionsData.filter(q => q.isAnswered && q.isCorrect).length;
+        const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+        
+        const board = document.getElementById('score-board');
+        board.innerText = `スコア: 正解 ${correctCount} / 解答済み ${answeredCount} (全 ${questionsData.length}問) | 正解率: ${accuracy}%`;
+    }
+
+    function renderPage() {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = '';
+
+        const startIndex = currentPage * pageSize;
+        const endIndex = Math.min(startIndex + pageSize, questionsData.length);
+        const pageQuestions = questionsData.slice(startIndex, endIndex);
+
+        pageQuestions.forEach((q, relativeIndex) => {
+            const qIndex = startIndex + relativeIndex;
+
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `card-${qIndex}`;
+
+            const header = document.createElement('div');
+            header.className = 'question-header';
+            
+            const qNum = document.createElement('span');
+            qNum.className = 'question-number';
+            qNum.innerText = `問 ${q.id}`; 
+            header.appendChild(qNum);
+
+            const badge = document.createElement('span');
+            if (q.type === 'single') {
+                badge.className = 'badge badge-single';
+                badge.innerText = '単一選択';
+            } else {
+                badge.className = 'badge badge-multiple';
+                badge.innerText = '複数選択';
+            }
+            header.appendChild(badge);
+            card.appendChild(header);
+
+            const qText = document.createElement('div');
+            qText.className = 'question-text';
+            qText.innerText = q.question;
+            card.appendChild(qText);
+
+            const choicesUl = document.createElement('ul');
+            choicesUl.className = 'choices-list';
+
+            q.choices.forEach((choiceObj, cIndex) => {
+                const li = document.createElement('li');
+                li.className = 'choice-item';
+                li.id = `item-${qIndex}-${cIndex}`;
+
+                const label = document.createElement('label');
+                label.className = 'choice-label';
+
+                const input = document.createElement('input');
+                input.className = 'choice-input';
+                input.name = `q-${qIndex}`;
+                input.value = choiceObj.originalIndex;
+
+                if (q.type === 'single') {
+                    input.type = 'radio';
+                    input.addEventListener('change', () => handleSingleSelect(qIndex, choiceObj.originalIndex));
+                } else {
+                    input.type = 'checkbox';
+                    input.addEventListener('change', () => handleCheckboxChange(qIndex));
+                }
+
+                if (q.isAnswered) {
+                    input.disabled = true;
+                    li.classList.add('disabled');
+                    if (q.userSelected.includes(choiceObj.originalIndex)) {
+                        input.checked = true;
+                        if (q.answer.includes(choiceObj.originalIndex)) {
+                            li.classList.add('correct-choice');
+                        } else {
+                            li.classList.add('incorrect-choice');
+                        }
+                    }
+                } else {
+                    if (q.userSelected.includes(choiceObj.originalIndex)) {
+                        input.checked = true;
+                    }
+                }
+
+                label.appendChild(input);
+
+                const span = document.createElement('span');
+                span.className = 'choice-text';
+                span.id = `text-${qIndex}-${choiceObj.originalIndex}`;
+                span.innerText = choiceObj.text;
+
+                if (q.isAnswered && q.answer.includes(choiceObj.originalIndex)) {
+                    span.classList.add('correct-answer-text');
+                    li.classList.add('correct-choice');
+                }
+
+                label.appendChild(span);
+                li.appendChild(label);
+                choicesUl.appendChild(li);
+            });
+            card.appendChild(choicesUl);
+
+            if (q.type === 'multiple') {
+                const btn = document.createElement('button');
+                btn.className = 'btn-submit';
+                btn.innerText = '解答する';
+                btn.id = `btn-submit-${qIndex}`;
+                btn.addEventListener('click', () => handleMultipleSubmit(qIndex));
+                
+                if (q.isAnswered) {
+                    btn.disabled = true;
+                }
+                card.appendChild(btn);
+            }
+
+            const resultBox = document.createElement('div');
+            resultBox.className = 'result-box';
+            resultBox.id = `result-${qIndex}`;
+
+            const explanationBox = document.createElement('div');
+            explanationBox.className = 'explanation-box';
+            explanationBox.id = `explanation-${qIndex}`;
+
+            if (q.isAnswered) {
+                if (q.isCorrect) {
+                    resultBox.innerText = '🎉 正解！';
+                    resultBox.className = 'result-box correct';
+                } else {
+                    resultBox.innerText = '😢 残念...';
+                    resultBox.className = 'result-box incorrect';
+                }
+
+                explanationBox.classList.add('visible');
+                const expTitle = document.createElement('div');
+                expTitle.className = 'explanation-title';
+                expTitle.innerText = '📖 解説';
+                explanationBox.appendChild(expTitle);
+
+                const expBody = document.createElement('div');
+                expBody.innerText = q.explanation || '解説はありません。';
+                explanationBox.appendChild(expBody);
+            }
+
+            card.appendChild(resultBox);
+            card.appendChild(explanationBox);
+
+            container.appendChild(card);
+        });
+
+        const totalPages = Math.ceil(questionsData.length / pageSize);
+        document.getElementById('page-info').innerText = `ページ ${currentPage + 1} / ${totalPages}`;
+        document.getElementById('prev-btn').disabled = (currentPage === 0);
+        document.getElementById('next-btn').disabled = (currentPage === totalPages - 1);
+    }
+
+    function changePage(direction) {
+        const totalPages = Math.ceil(questionsData.length / pageSize);
+        const newPage = currentPage + direction;
+        
+        if (newPage >= 0 && newPage < totalPages) {
+            currentPage = newPage;
+            renderPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' }); 
+        }
+    }
+
+    function handleSingleSelect(qIndex, originalIndex) {
+        const q = questionsData[qIndex];
+        if (q.isAnswered) return;
+
+        q.isAnswered = true;
+        q.userSelected = [originalIndex];
+        
+        const isCorrect = q.answer.includes(originalIndex);
+        q.isCorrect = isCorrect;
+
+        updateScoreBoard();
+        renderPage();
+    }
+
+    function handleCheckboxChange(qIndex) {
+        const q = questionsData[qIndex];
+        if (q.isAnswered) return;
+
+        const checkboxes = document.querySelectorAll(`input[name="q-${qIndex}"]:checked`);
+        q.userSelected = Array.from(checkboxes).map(cb => parseInt(cb.value));
+    }
+
+    function handleMultipleSubmit(qIndex) {
+        const q = questionsData[qIndex];
+        if (q.isAnswered) return;
+
+        if (q.userSelected.length === 0) {
+            alert('選択肢を1つ以上選択してください。');
+            return;
+        }
+
+        q.isAnswered = true;
+        
+        const isCorrect = q.answer.length === q.userSelected.length && 
+                          q.answer.every(val => q.userSelected.includes(val));
+        
+        q.isCorrect = isCorrect;
+
+        updateScoreBoard();
+        renderPage();
+    }
+</script>
+
+</body>
+</html>

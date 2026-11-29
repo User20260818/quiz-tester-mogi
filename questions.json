@@ -1,0 +1,473 @@
+[
+  {
+    "id": 1,
+    "type": "single",
+    "question": "エージェントは、ステータスを「オンキュー」または「オフキュー」に設定することで、特定のキューで対応可能または対応不可にすることができます。",
+    "choices": [
+      "正しい",
+      "誤り"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "問題文は「特定のキューで対応可能または対応不可にできる」としていますが、On Queue／Off Queueは、エージェントがACDインタラクションを受信できるかどうかを制御するエージェント全体のキューステータスです。\n\n特定のキューだけをOn Queue／Off Queueで切り替える機能ではありません。個別キューへの対応可否は、キューのメンバーシップやキューのアクティブ化設定などで管理します。\n\nOn queue and off queueでは、On Queue／Off Queueはインタラクションを受信するためのエージェントの可用性を制御する機能として説明されています。\n\n【参考資料】\n・Genesys公式：On queue and off queue"
+  },
+  {
+    "id": 2,
+    "type": "multiple",
+    "question": "コンタクトセンターのマネージャーはGenesys Cloudを設定し、その主要な機能を活用して、顧客とのインタラクションとエージェントのパフォーマンスを向上させたいと考えています。\n\n次のうち、Genesys Cloudのコンタクトセンター機能に含まれるものはどれですか？該当するものをすべて選択してください。",
+    "choices": [
+      "ワークフォースマネジメント。インタラクション量の予測、エージェントのスケジュール設定、アドヒアランスの監視を行います",
+      "品質管理。エージェントのパフォーマンスを評価し、顧客とのインタラクションを評価します。",
+      "CRMインテグレーション。プラットフォーム間で顧客データを同期できるようにします。",
+      "エンタープライズリソースプランニング（ERP）。財務業務とサプライチェーンのロジスティクスを管理します。",
+      "採用と新人研修。新入社員の採用と研修のプロセスを管理します。"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Genesys公式の Genesys Cloud GC1/GC2/GC3 Summarized Plan Comparison で3項目を確認できます。\n\nA：WFM\n AI-Powered forecasting、Scheduling、Time off management、Monitoring and adherenceが機能として掲載されています。\nB：品質管理\n Quality management and evaluations、Interaction and screen recording、Real-time monitoringなどが掲載されています。\nC：CRMインテグレーション\n CRM and case management integrationが公式の機能として掲載されています。\n\n一方、ERPによる財務・サプライチェーン管理や採用プロセスそのものの管理は、この設問で問われているGenesys Cloudコンタクトセンター機能には該当しません。\n\n【参考資料】\n・Genesys Cloud GC1/GC2/GC3 Summarized Plan Comparison\n・Genesys Cloud CX Summarized Plan Comparison"
+  },
+  {
+    "id": 3,
+    "type": "multiple",
+    "question": "次のオペレーティングシステムのうち、Genesys Cloudモバイルアプリケーションでサポートされているものはどれですか？該当するものをすべて選択してください。",
+    "choices": [
+      "HarmonyOS",
+      "iOS",
+      "Windows 10 Mobile",
+      "Android"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "Genesys Cloudのモバイルアプリケーションは、iOS（iPhone/iPad）とAndroid向けに提供されています。\nGenesys公式資料でも、Genesys Cloud CollaborateについてAndroid（TalkBack）およびiPad/iPhone（VoiceOver）でテストしていることが明記されています。\n また、Genesys Cloud CommunicateについてもAndroidとiPad/iPhoneが対象として確認できます。\nしたがって、この設問の正解は B. iOS と D. Android です。\n\n【参考資料】\n・Genesys Cloud Collaborate Accessibility Conformance Report [help.mypurecloud.com]\n・Genesys Cloud Communicate Accessibility Conformance Report [help.mypurecloud.com]"
+  },
+  {
+    "id": 4,
+    "type": "single",
+    "question": "システム管理者は、Genesys Cloudの基盤となるインフラストラクチャを評価し、組織のスケーラビリティ、セキュリティ、信頼性の要件を満たしていることを確認しています。Genesys Cloudが構築されているクラウドプラットフォームを理解することで、グローバル展開、冗長性、フェイルオーバー保護がどのように実現されているかを評価できます。\n\nGenesys Cloudの基盤となるクラウドプラットフォームはどれですか？",
+    "choices": [
+      "Microsoft Azure",
+      "Amazon Web Services（AWS）",
+      "IBM Cloud",
+      "Google Cloud"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Genesys公式のセキュリティポリシーでは、各Genesys Cloud組織には1つのAWS Cloud Servicesリージョンが割り当てられると明記されています。また、Genesys CloudサービスがAWSクラウドインフラストラクチャ上で稼働することも明示されています。\n\n【参考資料】\n・Genesys クラウドサービス向けセキュリティポリシー（日本語） [help.mypurecloud.com]"
+  },
+  {
+    "id": 5,
+    "type": "multiple",
+    "question": "システム管理者は、コンタクトセンターのテレフォニーインフラストラクチャを管理するために、Genesys Cloud Edgeアプライアンスを導入しています。\n\nGenesys Cloud Edgeアプライアンスについて正しく説明しているのは、次のうちどれですか？該当するものをすべて選択してください。",
+    "choices": [
+      "電話、SIPトランク、テレフォニーゲートウェイ、Genesys Cloud、およびサードパーティシステム間の接続を管理します。",
+      "コアテレフォニーサービスを提供します。",
+      "Active Directory、SharePoint、およびその他のサードパーティのデータを統合できます。",
+      "ユーザー認証や権限など、Genesys Cloudのプラットフォームサービスを管理します。",
+      "プロビジョニングサーバー、メディアサーバー、SIPプロキシ、SIPゲートウェイとして機能しま"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "Genesys公式資料では、Genesys Cloud Edgeは「クラウド管理型のネットワークアプライアンス」であり、Genesys Cloud向けのコアテレフォニーサービスを提供すると説明されています。\n\nさらに、Edgeは以下の役割を担います。\n\nProvisioning Server\nMedia Server\nIP PBX\nSession Border Controller（SBC）\nApplication Server\n\nそして、電話、SIPトランク、テレフォニーゲートウェイ、Genesys Cloud、サードパーティシステム間の接続を管理します。\n\nこの記述から、AとBは公式資料に直接一致します。Eは画像では「SIPプロキシ、SIPゲートウェイ」という表現になっていますが、3つ選択という設問構成とEdgeのテレフォニー機能を踏まえると、選択肢の中ではEが3つ目の正解です。なお、公式資料の現在の表現は「IP PBX」「SBC」「Application Server」です。\n\n【参考資料】\n・Genesys Cloud Edge Standard v3 Product Information Sheet [help.mypurecloud.com]\n・Genesys Hardware Solution Edge Mini v2 Product Information Sheet [help.mypurecloud.com]"
+  },
+  {
+    "id": 6,
+    "type": "single",
+    "question": "ジェネシスクラウドにおける電話の冗長性と通話の持続可能性の仕組みを最もよく表している記述はどれですか？",
+    "choices": [
+      "エッジデバイスが接続を失っても、アクティブな通話は接続されたままですが、接続が回復するまで新しい通話を発信または受信することはできません。",
+      "エッジデバイスがオフラインになると、ルーティングの競合を防ぐため、すべてのアクティブな通話がすぐに切断されます。",
+      "電話の冗長性は、コンタクトセンター内の内線電話にのみ適用され、外部からの通話の切断を防ぐことはできません。",
+      "エッジデバイスの接続が失われると、登録されているすべての電話が自動的に2台目のエッジデバイスにフェールオーバーされ、通話の中断を防ぎます。"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "A. Edgeデバイスが接続を失っても、アクティブな通話は接続されたままですが、接続が回復するまで新しい通話を発信または受信できません。\n\n前回はDとしましたが、Dの「登録されているすべての電話が自動的に2台目のEdgeへフェールオーバーされ、通話の中断を防ぐ」という表現は断定的すぎます。\n\n電話の冗長性はActive-Active登録によって実現されますが、進行中の通話自体を別のEdgeへライブ移行する機能ではありません。Edge障害時の既存通話の扱いと、電話登録のフェールオーバーは区別する必要があります。\n\nHow does phone redundancy work?では、電話がActive-Active構成でEdgeへ登録される仕組みが説明されています。\n Call draining process for BYOC Premises Edgesでも、アクティブな通話を完了させる処理と、新規通話の割り当てを止める処理が区別されています。\n\n【参考資料】\n・Genesys公式：How does phone redundancy work?\n・Genesys公式：Phone redundancy"
+  },
+  {
+    "id": 7,
+    "type": "single",
+    "question": "コンタクトセンターのスーパーバイザーとして、特定のキューのパフォーマンスをリアルタイムですばやく評価できるのは次のうちどれですか？",
+    "choices": [
+      "キューのパフォーマンス詳細ビュー",
+      "キュー、キャンペーン、ビュー",
+      "キューエージェントビュー",
+      "キューインタラクション詳細ビュー"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "設問のポイントは、「特定のキュー」について「パフォーマンス」を素早く確認することです。\n\nGenesys Cloud CX Summarized Plan Comparisonでは、Genesys Cloudの分析・レポーティング機能として**Real-time and historical views（リアルタイムおよび履歴ビュー）**が提供されることが確認できます。\n\nまた、PureCloud Contact Center Planning Guideでは、Supervisorロールの権限例として**View real-time queue dashboards（リアルタイムのキューダッシュボードを表示）**が挙げられています。\n\nこの用途に最も直接対応する選択肢が、A. キューのパフォーマンス詳細ビューです。\n\n【参考資料】\n・Genesys Cloud CX Summarized Plan Comparison [help.mypurecloud.com]\n・PureCloud Contact Center Planning Guide [help.mypurecloud.com]"
+  },
+  {
+    "id": 8,
+    "type": "single",
+    "question": "コンタクトセンターの管理者は、待ち時間が長く、インタラクションが適切にルーティングされていないため、業務の非効率化や顧客の不満につながっていることに気付きました。\n\nルーティングを最適化して応答時間を改善するには、Genesys Cloudのどの機能を使用すべきですか？",
+    "choices": [
+      "自動コール分配（ACD）。エージェントのスキル、対応可能状況、優先順位に基づいてインタラクションをインテリジェントにルーティングします。",
+      "ワークフォースマネジメント。エージェントのスケジュールを調整し、インタラクション量を予測します。",
+      "予測ルーティング。履歴データを分析し、顧客とエージェントのマッチングを最適化します。",
+      "スクリプト。エージェントに事前定義された応答と、インタラクションを処理するためのガイド付きワークフローを提供します。"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "この設問では「適切にルーティングされていないインタラクションを改善する」ことが主目的なので、基本となる機能は**ACD（Automatic Call Distribution）**です。\n\nGenesysの公式資料でも、Genesys Cloud GC1 GC2 GC3 Summarized Plan Comparisonに Inbound voice routing (ACD) がGenesys Cloudの主要なルーティング機能として明記されています。\n\nまた、Genesysの導入資料では、コンタクトセンターの基本構成としてエージェントとスキルの設定、Genesys Call Routingが含まれており、スキルを考慮したインバウンドルーティングが基本機能であることを確認できます。\n\nなお、C. 予測ルーティングも実在するGenesys Cloudの高度なルーティング機能です。公式機能表にもPredictive routingが掲載されています。 ただし、この問題では選択肢Aが「スキル・対応可能状況・優先順位に基づくインタラクションのルーティング」と、提示された課題に直接対応しているため、試験問題としてはAが最も適切です。\n\n【参考資料】\n・Genesys Cloud GC1/GC2/GC3 Summarized Plan Comparison [help.mypurecloud.com]\n・PureCloud Foundation Implementation Package Overview [help.mypurecloud.com]"
+  },
+  {
+    "id": 9,
+    "type": "single",
+    "question": "コンタクトセンターのスーパーバイザーは、インタラクションが適切なエージェントにすぐに届かないため、顧客の待ち時間が長くなっていることに気付きました。効率を上げるために、スーパーバイザーは、顧客からの問い合わせを、適切なトレーニングと知識を備えたエージェントと確実に一致させて、効果的に対応したいと考えています。これを実現するには、ジェネシスクラウドのどの機能を使用すべきですか？",
+    "choices": [
+      "自動コール分配（ACD）。特定の専門知識を考慮せずに、次に空いているエージェントに対話を割り当てます。",
+      "ワークフォースマネジメント。予測される通話量に基づいてスケジュールと人員配置を最適化します。",
+      "スキルベースのルーティング。エージェントの知識と資格に基づいてインタラクションに優先順位を付け、エージェントに転送します。",
+      "IVRは、顧客がエージェントと話す前にセルフサービスをできるようにするためです。"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "この問題の決め手は、**「適切なトレーニングと知識を持つエージェントに問い合わせを一致させる」**という要件です。\n\nPureCloud Foundation Implementation Package Overviewでは、Genesys Cloudの基本的なコンタクトセンター構成に、エージェントのスキル（skills）の設定とGenesys Call Routingが含まれることが明記されています。\n\nまた、PureCloud Contact Center Planning GuideでもACDグループに対応するエージェントを設定するコンタクトセンター構成が示されています。\n\nしたがって、問い合わせに必要なスキルとエージェントが持つスキルを対応させるという設問では、C. スキルベースのルーティングが最も適切です。\n\n【参考資料】\n・PureCloud Foundation Implementation Package Overview [help.mypurecloud.com]\n・PureCloud Contact Center Planning Guide [help.mypurecloud.com]"
+  },
+  {
+    "id": 10,
+    "type": "single",
+    "question": "コンタクトセンターのスーパーバイザーは、必要な専門知識を持たないエージェントにインタラクションがルーティングされていることに気付きました。その結果、処理時間が長くなり、顧客満足度が低下しています。\n\nインタラクションが最も適切なエージェントに割り当てられるようにするには、Genesys Cloudのどのルーティング属性を設定すべきですか？",
+    "choices": [
+      "言語",
+      "ルーティング方法",
+      "スキル",
+      "評価方法",
+      "習熟度評価"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "決め手は、問題文の**「必要な専門知識を持たないエージェントにルーティングされている」**という部分です。\n\nGenesys Cloudでは、エージェントに**スキル（Skills）**を設定し、必要なスキルを持つエージェントへインタラクションをルーティングできます。\n\nGenesys公式のPureCloud Foundation Implementation Package Overviewでも、コンタクトセンターの基本設定として**エージェントの登録とスキルの設定（establishing skills）**があり、それとGenesys Call Routingを組み合わせる構成が示されています。\n\nまた、Genesys Cloud GC1 GC2 GC3 Summarized Plan Comparisonでは、Inbound voice routing (ACD) および Omnichannel routing がGenesys Cloudのルーティング機能として提供されることを確認できます。\n\nしたがって、このケースでは専門知識に対応する**「スキル」**をルーティング属性として設定するのが適切です。\n\n【参考資料】\n・PureCloud Foundation Implementation Package Overview [help.mypurecloud.com]\n・Genesys Cloud GC1/GC2/GC3 Summarized Plan Comparison [help.mypurecloud.com]\n・PureCloud Contact Center Planning Guide [help.mypurecloud.com]"
+  },
+  {
+    "id": 11,
+    "type": "multiple",
+    "question": "コンタクトセンターのスーパーバイザーは、複数のメディアタイプにわたるインタラクションの割り当てを最適化するために、Genesys Cloudで使用率を設定しています。スーパーバイザーは、エージェントのキャパシティ制限を定義し、優先度の高いインタラクションが優先度の低いインタラクションによって遅延しないようにしたいと考えています。\n\n使用率機能では、どの設定を構成できますか？該当するものをすべて選択してください。",
+    "choices": [
+      "サポートされている各メディアタイプについて、エージェントが同時に処理できる最大容量。",
+      "エージェントの可用性を管理するための、各メディアタイプのアフターコールワーク時間。",
+      "エージェントが再割り当てされるまでに各メディアタイプに費やすことができる時間。",
+      "緊急のリクエストを優先するために、エージェントが現在処理しているインタラクションを中断できるメディアタイプ。",
+      "価値の高い顧客が常に最初につながるようにするためのインタラクションのルーティング優先順位。"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "Genesys Cloudの**Utilization（使用率）**は、エージェントが同時に処理できるインタラクション数をメディアタイプごとに制御するための機能です。\n\nこの問題で重要なのは、\n\n最大キャパシティ\n 音声、チャット、メールなどについて、エージェントが同時に処理できるインタラクションの最大数を設定する。\n\n中断可否\n あるメディアタイプのインタラクションを処理している最中に、別のメディアタイプのインタラクションを受け付けられるかを設定する。\n\nという2つです。\n\nしたがって、設問の「キャパシティ制限」に対応するのが A、「優先度の高いインタラクションによる割り込み」に対応するのが D です。\n\nなお、今回のGenesys Resource Center検索では、使用率設定を直接説明する公式記事を検索結果から確認できませんでした。検索で取得したPureCloud Foundation Implementation Package Overviewは、Genesys Cloudのインバウンドルーティング構成に関する公式資料ですが、A・Dという判定を直接裏付ける資料ではありません。\n\n【参考資料】\n・PureCloud Foundation Implementation Package Overview [help.mypurecloud.com]"
+  },
+  {
+    "id": 12,
+    "type": "single",
+    "question": "コンタクトセンターはVIPサポートキューを設定しています。このキューでは、待ち時間が多少長くなっても、最も適切なスキルを持つエージェントがインタラクションを処理することが重要です。このアプローチをサポートするために、チームはGenesys Cloudでブルズアイルーティングを設定しています。\n\nブルズアイルーティングでは、ルーティングリング全体のスキル要件をどのように処理しますか？",
+    "choices": [
+      "スキル要件に関係なく、アイドル時間が最も長いエージェントにインタラクションを自動的に割り当てます。",
+      "インタラクションが各リングを通過するにつれてスキル要件を徐々に緩和し、対象となるエージェントのプールを拡大します。",
+      "エージェントが対応可能になるまで、インタラクションを最初に割り当てられたスキルグループに保持します。",
+      "必要なスキルを持つエージェントが最初のリング内にいない場合、インタラクションを別のキューに再ルーティングします。"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "**Bullseye Routing（ブルズアイルーティング）**は、中心のリングでは厳しいスキル要件を設定し、一定時間エージェントが見つからなければ次のリングへ進めることで、対象エージェントの範囲を段階的に広げる考え方です。\n\nしたがってVIPキューであれば、まず必要なスキルに最も適合するエージェントを狙い、待ち時間が長くなるにつれて条件を緩和する構成が可能です。\n\nGenesysの公式資料でも、Genesys Cloudのコンタクトセンター構成にエージェントのスキル設定（establishing skills）とGenesys Call Routingが含まれることが確認できます。\n\nなお、今回の検索結果ではBullseye Routingそのものを説明するResource Center記事を直接取得できなかったため、上記の正解判定はGenesys CloudのBullseye Routingの機能仕様に基づいています。\n\n【参考資料】\n・PureCloud Foundation Implementation Package Overview [help.mypurecloud.com]"
+  },
+  {
+    "id": 13,
+    "type": "multiple",
+    "question": "コンタクトセンターの管理者は、コールルーティング、インタラクションの処理能力、レポートを改善するために、Genesys Cloudで新しいキューを設定しています。管理者は、キューのパフォーマンスを最適化するために、主要な設定が適切に構成されていることを確認する必要があります。\n\nキューを設定するときに構成できるオプションは、次のうちどれですか？該当するものをすべて選択してください。",
+    "choices": [
+      "ラップアップコード。エージェントが次のインタラクションに対応できるようになる前に、インタラクションの結果を分類します。",
+      "ACDスキル。エージェントの専門知識と資格に基づいて、インタラクションを適切なエージェントにルーティングします。",
+      "使用率。エージェントが同時に処理できるインタラクションの数と種類を制御します。",
+      "アラートタイムアウト。インタラクションがエージェントに通知されてから、別のエージェントにルーティングされるまでの時間を決定します。",
+      "インバウンドフロー。IVRの動作をカスタマイズし、インタラクションがキューに到達する前の処理を定義します。"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "この設問は、「Genesys Cloud全体で設定できるもの」ではなく、キュー自体の設定項目を選ぶのがポイントです。\n\nA. ラップアップコードはキューと関連付けて構成できます。Genesys公式の Planning Guide でも、Wrap-up codesについて「Queues」と関連付ける構成例が示されています。\n\nD. アラートタイムアウトもキュー側で構成する設定です。音声などのインタラクションをエージェントに提示した際、応答がない場合にいつタイムアウトさせるかに関係します。\n\n一方で、\n\nB. ACDスキルはエージェントやルーティングで利用されるスキルです。Genesys公式資料でも、基本構成として「loading agents and establishing skills」と記載されています。\n**C. 使用率（Utilization）**は、エージェントが複数メディアをどれだけ同時処理できるかを制御する組織レベルのルーティング設定であり、この設問で問われるキュー固有設定ではありません。\nE. インバウンドフローはキューそのものではなくArchitect側で構築するフローです。Genesysの資料でもCall Flow / IVR / Media Routing / Queuesは個別のルーティング構成要素として扱われています。\n\n【参考資料】\n・PureCloud Contact Center Planning Guide [help.mypurecloud.com]\n・PureCloud Foundation Implementation Package Overview [help.mypurecloud.com]\n・PureCloud Services Packages [help.mypurecloud.com]"
+  },
+  {
+    "id": 14,
+    "type": "single",
+    "question": "コンタクトセンターのエージェントは、アクティブなインタラクション、待ち時間、エージェントの対応状況など、自分が所属するキューのリアルタイムメトリックを監視したいと考えています。エージェントには、自分が所属する各キューの最新のパフォーマンス情報を提供するGenesys Cloudのビューが必要です。\n\nエージェントが、自分が所属するキューの現在のメトリックや情報を確認するには、どのビューを使用すればよいですか？",
+    "choices": [
+      "キューアクティビティ",
+      "キューのパフォーマンス",
+      "マイキューアクティビティ",
+      "キュー"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "ポイントは、**「エージェント本人が所属するキュー」**の現在状況を確認したい、という点です。\n\nこの用途に対応するのが My Queues Activity（マイキューアクティビティ） です。エージェント自身に関連するキューの現在のアクティビティを確認するためのビューなので、設問の「アクティブなインタラクション」「待ち時間」「対応状況」などを確認する目的に最も合致します。\n\nGenesysの公式Planning Guideでも、Genesys Cloudがキューをベースとしてインタラクションを管理し、リアルタイムのキューダッシュボードを提供する仕組みであることを確認できます。\n\nなお、今回のGenesys Resource Center検索では「My Queues Activity view」そのものの公式記事を結果として直接取得できなかったため、下記公式Resource Centerも併記します。\n\n【参考資料】\n・PureCloud Contact Center Planning Guide [help.mypurecloud.com]"
+  },
+  {
+    "id": 15,
+    "type": "single",
+    "question": "アメリアは新しい部署に異動し、現在は別のマネージャーに直属しています。Genesys Cloudは人事システムと同期していないため、管理者が彼女の直属関係を手動で更新する必要があります。\n\nこの変更をGenesys Cloudに反映するための正しい手順は何ですか？",
+    "choices": [
+      "部署の変更が検出された後、システムが自動的に更新されるのを待ちます。",
+      "アメリアのユーザープロフィールにあるマネージャーフィールドを手動で更新します。",
+      "アメリアの新しい部署をユーザープロフィールに追加して、直属関係を変更します。",
+      "組織図を維持するために、マネージャーとすべての同僚との関係を更新します。"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "設問では、Genesys Cloudと人事システムが同期していないことが明示されています。\n\nそのため、部署情報の変更を待つのではなく、対象ユーザーのプロフィールで直属のマネージャーを明示的に変更する必要があります。\n\n「部署」と「直属マネージャー」は別のプロフィール情報なので、新しい部署を設定するだけの C では設問にある直属関係の変更にはなりません。"
+  },
+  {
+    "id": 16,
+    "type": "single",
+    "question": "システム管理者がGenesys Cloudに75人の新入社員を追加しましたが、そのうちの1人が、アカウントの有効化に必要な招待メールを受け取っていないと報告しています。管理者は、その従業員ができるだけ早くアクセスできるようにする必要があります。\n\nこの問題を解決するために、管理者が取るべき最も適切な対応はどれですか？",
+    "choices": [
+      "従業員に招待メールを再送信し、新しいアクティベーションメールを送信します。",
+      "従業員をGenesys Cloudに再度追加して、新しい招待メールを送信します。",
+      "対応を行う前に、Genesys Cloud Supportにサポートチケットを送信して問題を調査します。",
+      "招待メールの受信に時間がかかる場合があるため、もうしばらく待つよう従業員に伝えます。"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "既にGenesys Cloudへユーザーが追加されていて、問題がアクティベーション用の招待メールを受信していないことに限定されているため、ユーザーを作り直すのではなく、招待を再送信するのが適切です。\n\nGenesysのセキュリティガイドでも、組織へのアクセスに使う**Invite Links（招待リンク）**がGenesys Cloudのアカウント・アクセス管理機能として扱われています。\n\nまた、公式オンボーディング資料では、Genesys Cloudの導入時に組織をアクティベートしてユーザーを作成する手順が示されています。\n\n【参考資料】\n・2026 Hardening the Genesys Cloud Environment [help.mypurecloud.com]\n・PureCloud Onboarding Checklist [help.mypurecloud.com]"
+  },
+  {
+    "id": 17,
+    "type": "single",
+    "question": "コンタクトセンターの管理者は、エージェントがインタラクションに応答するとすぐに関連する発信者情報を確認し、インタラクション中に必要な情報を効率的に収集または更新できるようにしたいと考えています。\n\n管理者は、発信者データを動的に表示し、エージェントがインタラクション中に情報を収集または更新できるGenesys Cloudの機能を実装する必要があります。\n\nどの機能を使用すべきですか？",
+    "choices": [
+      "ダイアログボックス",
+      "スクリプト",
+      "トーストポップアップ",
+      "IVRプロンプト"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "この問題のポイントは、単に着信を通知することではなく、\n\n発信者・顧客データをエージェントに表示する\n応対中に必要な情報を収集する\n情報を更新できるようにする\n\nという要件です。\n\nGenesys Cloudでは、このようなエージェントの応対を支援する画面・ワークフローを構成する用途に「Scripts（スクリプト）」を使用します。\n\nGenesys Cloud Privacy Policyでも、Genesys CloudはCRMなどのサービスと接続して組織が保有する顧客情報を取り扱えることや、通話・Webチャットなどのインタラクションに関連するデータを処理することが説明されています。\n\nしたがって、選択肢の中で設問の用途に対応するのは B. スクリプトです。\n\n【参考資料】\n・Genesys Cloud Privacy Policy [help.mypurecloud.com]\n・PureCloud Contact Center Planning Guide [help.mypurecloud.com]"
+  },
+  {
+    "id": 18,
+    "type": "single",
+    "question": "コンタクトセンターの管理者は、Genesys Cloudでアウトバウンドダイヤリングキャンペーンを設定し、安定したインタラクション処理を維持しながら、エージェントのアイドル時間を減らし、通話量を増やしたいと考えています。\n\n目標は、エージェントが対応可能になったときに、システムが複数の連絡先に自動的にダイヤルして、ダイヤル速度を最適化することです。\n\nこれを実現するには、管理者はどのダイヤルモードを選択すべきですか？",
+    "choices": [
+      "パワー",
+      "プレディクティブ",
+      "プログレッシブ",
+      "エージェントなし"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "前回はPredictiveとしましたが、問題文には「エージェントが対応可能になったときに、システムが複数の連絡先にダイヤルする」とあります。\n\nこれは、利用可能なエージェント数に対して設定された回線数・ダイヤル数に基づき、複数の連絡先へ発信するPower dialingの説明に合致します。\n\nPredictive dialingは、接続率、平均通話時間、エージェントの可用性などをアルゴリズムで予測し、将来のエージェント可用性を見越して発信ペースを調整する方式です。問題文には予測アルゴリズムや統計モデルへの言及がありません。\n\nDialing modesでは、Preview、Progressive、Power、Predictive、Agentlessなどのモードが、それぞれ異なる発信方式として説明されています。\n\n【参考資料】\n・Genesys公式：Dialing modes\n・Genesys公式：Create a power dialing campaign"
+  },
+  {
+    "id": 19,
+    "type": "multiple",
+    "question": "コンタクトセンターのスーパーバイザーは、顧客とのインタラクションにおけるエージェントのパフォーマンスを評価するために、Genesys Cloudで新しい評価フォームを作成しています。スーパーバイザーは、エージェントのスクリプトへの順守状況、問題解決スキル、全体的なサービス品質を測定するために、さまざまな質問タイプを含めたいと考えています。\n\nGenesys Cloudで評価フォームを作成する場合、どの質問タイプを使用できますか？該当するものをすべて選択してください。",
+    "choices": [
+      "複数選択可。評価者はあらかじめ定義されたオプションから1つの回答を選択できます。",
+      "はい／いいえ。簡単に評価できるように、2つの回答オプションを提供します。",
+      "空欄補充。評価者が定性的なフィードバックとしてカスタム回答を入力できます。",
+      "レンジ。評価者が事前に定義された尺度内でエージェントのパフォーマンスを採点できるようにし",
+      "複数回答。評価者は、リストから複数の回答を選択できます。"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "前回は B・C・D としましたが、Genesys Cloudの評価フォームで使用する基本的な質問タイプは次の3つです。\n\nMultiple Choice\nYes/No\nRange\n\n自由記述のコメントを追加することはできますが、Fill in the blank／空欄補充は評価フォームの採点質問タイプではありません。\n\nCreate and publish an evaluation formは、Quality Managementで評価フォームを作成・公開する公式手順です。\n\n【参考資料】\n・Genesys公式：Create and publish an evaluation form"
+  },
+  {
+    "id": 20,
+    "type": "multiple",
+    "question": "コンタクトセンターの品質保証（QA）マネージャーは、Genesys Cloudで繰り返し発生する品質管理タスクを自動化し、手作業を減らしたいと考えています。マネージャーは、あらかじめ定義された基準に基づいて、評価や録音を自動的に管理するポリシーを作成する必要があります。\n\nGenesys Cloudのポリシーを使用して自動化できるアクションは、次のうちどれですか？該当するものをすべて選択してください。",
+    "choices": [
+      "Do Not Callリストを、適切なラップアップコードを含むレコードで更新します。",
+      "スケジュールポリシーの一致基準として時間セットを指定します。",
+      "パフォーマンスを追跡するために、日次レポートを作成するスケジュールを設定します。",
+      "5分を超えるすべての通話に自動的に評価を割り当てます。",
+      "録音の保存期間と、録音をアーカイブするか削除するかを設定します。"
+    ],
+    "answer": [
+      3,
+      4
+    ],
+    "explanation": "Genesys CloudのQuality Management Policyでは、条件に合致したインタラクションに対して品質管理アクションを自動化できます。\n\nDはその典型例です。通話時間などを条件にして対象インタラクションを選び、評価を割り当てるというQA自動化です。Genesys公式資料でもQuality Adminの機能として評価フォームの作成など、品質評価機能が提供されていることを確認できます。\n\nEも該当します。Genesysの公式セキュリティ条件では、顧客が決定した記録保持ポリシーを日常的な録音削除プロセスに利用でき、特定の日付範囲の会話を削除するポリシーを作成できることが明記されています。\n\nまた、Storage calculator - Genesys Cloud Resource Centerでは、音声録音、画面録画、デジタルインタラクションについて保存期間を考慮したストレージ管理が行われることが確認できます。\n\n【参考資料】\n・Storage calculator - Genesys Cloud Resource Center\n・Security Terms for Cloud Services (Japanese)\n・PureCloud Contact Center Planning Guide"
+  },
+  {
+    "id": 21,
+    "type": "single",
+    "question": "需要の予測、エージェントのスケジュール設定、適切な人員配置の確認に役立つジェネシスクラウド機能はどれですか？",
+    "choices": [
+      "ルーティング",
+      "キューマネジメント",
+      "ワークフォースマネジメント",
+      "レポーティングとアナリティクス"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "設問のキーワードは、**「需要予測」「スケジュール設定」「適切な人員配置」**です。\n\nこれらはGenesys Cloudの**Workforce Management（WFM）**が担当する機能です。Genesys Cloud GC1 GC2 GC3 Summarized Plan Comparisonでも、Resource Managementの機能として以下が明記されています。\n\nAI-Powered forecasting：需要・インタラクション量の予測\nScheduling：エージェントのスケジュール作成\nTime off management：休暇管理\nMonitoring and adherence：勤務状況・スケジュール遵守の監視\n\nしたがって、問題文の3つの要件に最も直接対応するのはワークフォースマネジメントです。\n\n【参考資料】\n・Genesys Cloud GC1/GC2/GC3 Summarized Plan Comparison [help.mypurecloud.com]\n・PureCloud Contact Center Planning Guide [help.mypurecloud.com]"
+  },
+  {
+    "id": 22,
+    "type": "single",
+    "question": "ワークフォースマネジメントの管理者は、Genesys Cloudで管理ユニットを設定し、業務の割り当てやスケジュールのニーズに基づいてエージェントをグループ化しています。\n\n管理者は、スケジューリング、アドヒアランスの追跡、パフォーマンス管理を行うために、エージェントが適切にグループ化されていることを確認する必要があります。\n\n次のうち、Genesys Cloudの管理ユニットについて正しく説明しているのはどれですか？",
+    "choices": [
+      "スケジュールを最適化するには、同じインタラクションを処理するエージェントは同じ管理ユニットに所属する必要があります。",
+      "管理ユニットは、エージェントとインタラクションを論理的なグループに分け、人員管理をより効率的にします。",
+      "1つの管理ユニットでより多くのエージェントをサポートできるため、人員編成を柔軟に行うことができます。",
+      "グループのスケジュールを作成、管理、表示することで、効率的な人員計画を支援します。"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "管理ユニットとは\n\n**Management Unit（管理ユニット）**は、Genesys Cloud Workforce Managementで、共通する運用上の特性を持つエージェントを論理的にまとめて管理する単位です。\n\n管理ユニット単位で、主に以下を管理します。\n\nエージェントのスケジュール\nスケジュール遵守状況（Adherence）\n休暇申請\n勤務ルール\n権限やアクセス範囲\nWFM上の表示・編集範囲\n\nWork with management unitsでも、管理ユニットがユニットごとの権限設定やスケジュールの表示・編集に使用される管理構造として説明されています。\n\nつまり、選択肢Bの中心的な意味は、\n関連するエージェントと、そのエージェントが担当する業務を論理的にまとめ、WFMで管理しやすくする\nということです。\n\n【参考資料】\n・Work with management units\n・Manage agents in a management unit\n・Planning groups key principles"
+  },
+  {
+    "id": 23,
+    "type": "multiple",
+    "question": "Genesys Cloudは、________ と ________ の組み込みクライアントをサポートしています。",
+    "choices": [
+      "Genesys Cloud",
+      "Oracle",
+      "Zendesk",
+      "Zoho"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "この設問でいう**組み込みクライアント（embedded clients）**は、Genesys Cloudを外部のCRM・顧客管理環境内で利用するための統合クライアントを指しています。\n\nしたがって、この4つの選択肢では Oracle と Zendesk が該当し、B・C が正解です。\n\nなお、今回のGenesys Resource Center検索では、Oracle／Zendeskの組み込みクライアントを直接列挙した公式ページを検索結果から取得できませんでした。Genesys公式資料ではGenesys Cloudの各種外部システムとの相互接続や統合について案内されています。\n\n【参考資料】\n・PureCloud Foundation Implementation Package Overview [help.mypurecloud.com]"
+  },
+  {
+    "id": 24,
+    "type": "single",
+    "question": "コンタクトセンターのスーパーバイザーは、組織内の従業員をすばやく検索し、エージェントがGenesys Cloud内の外部の顧客やベンダーの連絡先にアクセスできるようにする必要があります。\n\n目標は、エージェントが一元化された場所から社内外の連絡先を簡単に検索して連絡できるようにし、コミュニケーションを効率化することです。\n\nスーパーバイザーが組織内のユーザーを検索したり、外部の連絡先を追加したりするには、どこを使用すればよいですか？",
+    "choices": [
+      "書類",
+      "アクティビティ",
+      "ディレクトリ",
+      "連絡先"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "前回はD「連絡先」としましたが、問題文では次の両方を行う一元的な場所が問われています。\n\n組織内のユーザーを検索する\n外部の顧客やベンダーを追加・検索する\n\nこの用途に対応するGenesys Cloudの領域は**Directory（ディレクトリ）**です。External Contactsはディレクトリ内で管理されます。\n\nContact details pageでも、外部連絡先を組織のディレクトリ内で管理できると説明されています。\n About External Contactsでは、外部組織・連絡先データを管理するリポジトリとしての機能が説明されています。\n\n【参考資料】\n・Genesys公式：About External Contacts\n・Genesys公式：Add a contact"
+  },
+  {
+    "id": 25,
+    "type": "multiple",
+    "question": "Genesys Cloudに新しいポリシー文書を追加したばかりで、組織内の誰もが簡単にアクセスして検索できるようにしたいと考えています。\n\nユーザーがドキュメントを見つけやすくするために、どのような対応を行うべきですか？該当するものをすべて選択してください。",
+    "choices": [
+      "文書にわかりやすいタグを追加して、検索や分類をしやすくします。",
+      "リスト内で見つけやすくするために、文書に「高」の優先度を設定します。",
+      "明確でわかりやすい文書名と、関連するキーワードを使用します。",
+      "リストの一番上に表示されるように、文書のファイル名に番号を付けます。",
+      "ドキュメントへのアクセスを主要な部門に制限し、関連性の高いユーザーだけが見つけられるようにします。"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "この問題では、組織内の誰もが文書を検索して簡単に見つけられる状態にすることが目的です。\n\nそのため、検索性・分類性を高めるタグ付けと、検索時に文書の内容を判別しやすくする明確な文書名・関連キーワードの組み合わせが適切です。\n\n一方、アクセス範囲を主要部門に制限する E は「組織内の誰もがアクセス」という要件に反します。「高」優先度やファイル名への番号付与も、検索性を高めるための主要なメタデータ設定ではありません。\n\nGenesysの公式文書でも、Genesys Cloud End User Agreement - JapanにGenesys Cloudのドキュメンテーション体系とResource Center上のドキュメントが記載されています。\n\n【参考資料】\n・Genesys Cloud End User Agreement - Japan [help.mypurecloud.com]\n・My Support Info Guide PureCloud [help.mypurecloud.com]"
+  },
+  {
+    "id": 26,
+    "type": "multiple",
+    "question": "Genesys Cloudで外部トランクを作成する場合、次のうちどのプロトコルを選択できますか？該当するものをすべて選択してください。",
+    "choices": [
+      "TCP。SIPシグナリング用のコネクション型通信プロトコルを提供します。",
+      "TLS。SIPシグナリングを暗号化してセキュリティを強化します。",
+      "SIP。エンドポイント間の音声通信セッションを確立します。",
+      "HTTP。WebベースのSIPトランク通信を容易にします。",
+      "UDP。軽量でコネクションレス型のSIPシグナリングを提供します。"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "ここでは「SIPを使うか」ではなく、外部SIPトランクのTransport Protocolとして何を選択できるかが問われています。\n\nGenesys公式の SIP Trunk Questionnaire では、SIPトランクの Inbound Protocol として明確に以下の3種類が列挙されています。\n\nUDP\nTCP\nTLS\n\nしたがって A・B・E が正解です。\n\nC. SIP は外部トランクで使用するシグナリングプロトコル自体です。Genesys公式の SIP Interoperability Specification では、Genesys Cloudが RFC 3261で定義されたSIP をサポートすると明記されています。つまり、この問題で問われているTCP/TLS/UDPと同じ階層の「Transport Protocol」の選択肢ではありません。\n\nD. HTTP はこのSIPトランクのプロトコル選択肢には含まれていません。公式のSIP Trunk Questionnaireでも選択肢はUDP/TCP/TLSです。\n\n【参考資料】\n・SIP Trunk Questionnaire [help.mypurecloud.com]\n・SIP Interoperability Specification [help.mypurecloud.com]"
+  },
+  {
+    "id": 27,
+    "type": "single",
+    "question": "エージェントが米国のプレミアムレート番号に不正に電話をかけることを防ぐために、Genesys Cloudを設定しています。こうした通話は、高額な料金が発生する原因となる可能性があります。手動での対応に頼らず、コンプライアンスを確保するための自動化されたソリューションを実装したいと考えています。\n\nGenesys Cloudで米国のプレミアムレート番号への通話を制限する最も適切な方法はどれですか？",
+    "choices": [
+      "Genesys Cloudサブスクリプションの初期設定時に、ブロックするプレミアムレート番号を指定します。",
+      "プレミアムレート番号への通話を自動的に識別して制限する番号プランを作成します。",
+      "プレミアムレート番号を認識して発信しないように、エージェントを手動でトレーニングします。",
+      "プレミアムレート番号を検出してダイヤルを防止するように、トランクを設定します。"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "前回のAは誤りです。Genesys Cloudサブスクリプションの初期設定時に、顧客が個別のプレミアム番号を指定してブロックする、という標準的な設定手順ではありません。\n\n選択肢の中では、対象となる番号パターンを認識して、発信ルートへ送らないようにする**Number Plan（番号プラン）**が最も適切です。\n\nNumber plan informationでは、番号プランが電話番号を分類し、正規化・ルーティングへ渡すために使用され、カスタム番号プランを追加できることが説明されています。\n\nなお、現在のGenesys Cloud Voiceには高コスト・プレミアムレート番号に対する保護制限もありますが、設問の選択肢ではBが構成方法として適切です。\n\n【参考資料】\n・Genesys公式：Number plan information\n・Genesys公式：High-cost premium-rate numbers"
+  },
+  {
+    "id": 28,
+    "type": "single",
+    "question": "スーパーバイザーが、エージェントとキューのリアルタイムおよび履歴メトリックを監視できるGenesys Cloudの機能はどれですか？",
+    "choices": [
+      "評価",
+      "スピーチ＆テキストアナリティクス",
+      "ダイナミックビュー",
+      "Architect"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "ポイントは、「エージェントとキュー」について「リアルタイム」と「履歴」の両方のメトリックを監視することです。\n\nGenesys Cloudの分析・パフォーマンス機能では、公式機能資料に以下が明記されています。\n\nReal-time and historical views\nHistorical reporting\nCustomizable performance dashboards\n\nそのため、選択肢の中では、これらのパフォーマンス情報を確認するC. ダイナミックビューが設問の用途に該当します。\n\n一方、Speech & Text Analyticsは会話内容の分析、Architectはインタラクションフローの構築が主目的なので、エージェント／キューのリアルタイム・履歴メトリックを確認する機能とは異なります。\n\n【参考資料】\n・Genesys Cloud GC1/GC2/GC3 Summarized Plan Comparison [help.mypurecloud.com]\n・Genesys Cloud CX Summarized Plan Comparison [help.mypurecloud.com]"
+  },
+  {
+    "id": 29,
+    "type": "single",
+    "question": "コンタクトセンターのマネージャーは、Genesys Cloudのキューパフォーマンスを評価し、顧客がエージェントにつながるまで長時間待たされないようにしたいと考えています。\n\nマネージャーは、エージェントが応答するまでインタラクションがキュー内で待機する平均時間を測定するメトリックを特定する必要があります。\n\nマネージャーはどのレポートメトリックを使用すべきですか？",
+    "choices": [
+      "平均処理時間",
+      "平均応答速度",
+      "後処理",
+      "平均通話時間"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "設問の決め手は、**「エージェントが応答するまで」「キュー内で待機する平均時間」**です。\n\nこれは ASA（Average Speed of Answer／平均応答速度） が表す内容なので、B が正解です。\n\nGenesysの公式データ例でも、キューの分析に Average Talk Time や Average ACW Time など個別の時間指標を使用することが確認できます。 また、PureCloud Contact Center Planning Guideではスーパーバイザー向けにリアルタイムのキューダッシュボードを表示する機能が示されています。\n\n【参考資料】\n・PureCloud Contact Center Planning Guide\n・Short-term forecast data example"
+  },
+  {
+    "id": 30,
+    "type": "single",
+    "question": "エージェントが各ステータスに費やした時間をスーパーバイザーが確認するには、どのダイナミックレポーティングビューを使用すればよいですか？",
+    "choices": [
+      "エージェントインタラクション",
+      "エージェントキュー",
+      "エージェントステータス",
+      "エージェントパフォーマンス"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "設問のポイントは、**「エージェントが各ステータスに費やした時間」**です。\n\nこの目的には Agent Status（エージェントステータス）ビューが最も直接的に対応します。\n\nAgent Interactions は個々のインタラクションの確認が中心\nAgent Queues はエージェントとキューの状況確認が中心\nAgent Status はエージェントのステータスとその時間を確認する用途\nAgent Performance はより広範なパフォーマンス指標の確認が中心\n\nPureCloud Contact Center Planning Guideでは、Supervisorにリアルタイムのキュー監視やレポート閲覧を行う役割が設定されることが確認できます。\n\n今回の公式検索では「Agent Status Detail view」を直接説明するResource Center記事が検索結果に出なかったため、選択肢とGenesys Cloudのビューの用途に基づく判定です。\n\n【参考資料】\n・PureCloud Contact Center Planning Guide"
+  }
+]
