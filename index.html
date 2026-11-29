@@ -559,7 +559,7 @@
 <body>
 
 <header>
-    <h1>quiz-tester2</h1>
+    <h1>quiz-tester</h1>
     <div class="header-bottom" id="header-widgets" style="display: none;">
         <span class="user-badge" id="user-display">👤 user20260910</span>
         <div class="score-board" id="score-board">スコア: 正解 0 / 解答済み 0 (全 0問) | 正解率: 0%</div>
@@ -592,7 +592,7 @@
 
     <!-- 🛠️ 2. 出題設定画面（ログイン後に表示） -->
     <div id="start-screen" class="start-card" style="display: none;">
-        <h2>🚀 quiz-tester2</h2>
+        <h2>🚀 quiz-tester</h2>
         <p id="total-questions-desc" style="color: #718096; margin-bottom: 25px;">問題を読み込んでいます...</p>
         
         <div class="config-section">
@@ -633,7 +633,7 @@
     <!-- 📝 3. クイズ学習画面 -->
     <div id="quiz-screen" style="display: none;">
         <div class="intro-card">
-            <h3>💡 この問題集の使い方（5問ずつ表示）</h3>
+            <h3>💡 この問題集の使い方（1問ずつ表示）</h3>
             <p>• <b>単一選択問題：</b> 選択肢を選んだ瞬間に自動で正誤が判定されます。</p>
             <p>• <b>複数選択問題：</b> 該当するすべての選択肢にチェックを入れ、<b>「解答する」</b>ボタンを押してください。</p>
             <p>• <b>判定・解説表示：</b> 解答すると「正解！」または「残念...」と表示され、<b>正しい選択肢が赤色の太字</b>になり、<b>解説</b>が表示されます。</p>
@@ -659,7 +659,7 @@
     let rawQuestions = [];      
     let questionsData = [];     
     let currentPage = 0;
-    const pageSize = 5;
+    const pageSize = 1;
 
     async function hashPassword(str) {
         const encoder = new TextEncoder();
